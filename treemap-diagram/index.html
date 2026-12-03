@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Game Sales · D3 Treemap Diagram</title>
+    <meta
+      name="description"
+      content="Interactive D3 treemap of the 100 best-selling video games, grouped by platform."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">Data Visualization · Treemap Diagram</p>
+        <h1 id="title">Video Game Sales</h1>
+        <p id="description" class="subtitle">
+          The 100 best-selling video games, grouped by platform. Tile area is
+          proportional to copies sold; color shows who made the platform.
+        </p>
+      </header>
+
+      <figure class="card">
+        <div id="chart" class="chart" aria-busy="true">
+          <p class="status">Loading sales data…</p>
+        </div>
+        <ul id="legend" class="legend" aria-label="Legend: platform makers"></ul>
+        <figcaption>
+          <p class="hint">
+            Hover over a tile for the full title and sales, or press
+            <kbd>Tab</kbd> and use the arrow keys to move between games.
+          </p>
+          <p class="source">
+            Source: video game sales (millions of copies), dataset provided by
+            freeCodeCamp.
+          </p>
+        </figcaption>
+      </figure>
+
+      <footer class="footer">
+        Built with D3.js by
+        <a href="https://github.com/luckyume">Jonathan Lucky Yap</a> for the
+        freeCodeCamp Data Visualization certification.
+      </footer>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+    <script src="../vendor/d3.v7.min.js"></script>
+    <script src="script.js"></script>
+
+    <!-- freeCodeCamp test suite (open the menu in the top-left corner and press "Run Tests") -->
+    <script>
+      var projectName = 'tree-map';
+    </script>
+    <script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+  </body>
+</html>
