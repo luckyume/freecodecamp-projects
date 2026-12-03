@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meteorite Landings Around the World · D3 Map</title>
+    <meta
+      name="description"
+      content="Interactive D3 world map of 1,000 recorded meteorite landings, sized by mass."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">Data Visualization · Map Data Across the Globe</p>
+        <h1 id="title">Meteorite Landings Around the World</h1>
+        <p id="description" class="subtitle">
+          1,000 recorded meteorite landings. Bigger circles mean heavier
+          meteorites: each size step is ten times the mass of the one before.
+        </p>
+      </header>
+
+      <figure class="card">
+        <div class="controls" aria-label="Map zoom">
+          <button id="zoom-in" class="button" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" class="button" type="button" aria-label="Zoom out">−</button>
+          <button id="zoom-reset" class="button" type="button">Reset view</button>
+        </div>
+        <div id="chart" class="chart" aria-busy="true">
+          <p class="status">Loading the map and meteorite records…</p>
+        </div>
+        <figcaption>
+          <p class="hint">
+            Hover over a circle for details. Drag to pan; zoom with the buttons,
+            a pinch, or <kbd>Ctrl</kbd> + scroll. With the keyboard, press
+            <kbd>Tab</kbd> and use the arrow keys to go from the heaviest
+            meteorite to the lightest.
+          </p>
+          <p id="data-note" class="source">
+            Source: The Meteoritical Society, via NASA's Open Data Portal
+            (dataset provided by freeCodeCamp). Base map: Natural Earth, via
+            vega-datasets.
+          </p>
+        </figcaption>
+      </figure>
+
+      <footer class="footer">
+        Built with D3.js and TopoJSON by
+        <a href="https://github.com/luckyume">Jonathan Lucky Yap</a> as a
+        freeCodeCamp data visualization take-home project.
+      </footer>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+    <script src="../vendor/d3.v7.min.js"></script>
+    <script src="../vendor/topojson-client.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
