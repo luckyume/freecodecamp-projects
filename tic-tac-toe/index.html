@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic Tac Toe</title>
+  <meta name="description" content="Play Tic Tac Toe against the computer as X or O. A freeCodeCamp take-home project.">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 12l18 18M30 12L12 30' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='43' r='11' fill='none' stroke='%23fb7185' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="ai.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Tic <span class="x">Tac</span> <span class="o">Toe</span></h1>
+      <p class="subtitle">You vs. the computer</p>
+    </header>
+
+    <section id="setup" class="panel setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Choose your side</h2>
+      <p class="hint">X always moves first.</p>
+      <div class="side-picker">
+        <button type="button" class="side" data-side="X">
+          <span class="side__mark side__mark--x" aria-hidden="true">X</span>
+          <span>Play as X</span>
+        </button>
+        <button type="button" class="side" data-side="O">
+          <span class="side__mark side__mark--o" aria-hidden="true">O</span>
+          <span>Play as O</span>
+        </button>
+      </div>
+      <fieldset class="levels">
+        <legend>Computer</legend>
+        <label class="level"><input type="radio" name="level" value="unbeatable" checked><span>Unbeatable</span></label>
+        <label class="level"><input type="radio" name="level" value="casual"><span>Casual</span></label>
+      </fieldset>
+    </section>
+
+    <section id="game" class="game" aria-label="Game" hidden>
+      <div class="scoreboard">
+        <div class="score score--player">
+          <span id="label-player" class="score__label">You (X)</span>
+          <span id="score-player" class="score__value">0</span>
+        </div>
+        <div class="score">
+          <span class="score__label">Draws</span>
+          <span id="score-draw" class="score__value">0</span>
+        </div>
+        <div class="score score--computer">
+          <span id="label-computer" class="score__label">Computer (O)</span>
+          <span id="score-computer" class="score__value">0</span>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status"></p>
+
+      <div id="board" class="board" role="group" aria-label="Board">
+        <button type="button" class="cell" data-mark=""></button>
+        <button type="button" class="cell" data-mark=""></button>
+        <button type="button" class="cell" data-mark=""></button>
+        <button type="button" class="cell" data-mark=""></button>
+        <button type="button" class="cell" data-mark=""></button>
+        <button type="button" class="cell" data-mark=""></button>
+        <button type="button" class="cell" data-mark=""></button>
+        <button type="button" class="cell" data-mark=""></button>
+        <button type="button" class="cell" data-mark=""></button>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="restart" class="button">Restart round</button>
+        <button type="button" id="change-side" class="button button--ghost">Change side</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Coded by <a href="https://github.com/luckyume" target="_blank" rel="noopener">Jonathan Lucky Yap</a>
+    for freeCodeCamp.
+  </footer>
+</body>
+</html>
