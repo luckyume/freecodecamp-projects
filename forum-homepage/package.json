@@ -1,0 +1,17 @@
+{
+  "name": "fcc-forum-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "freeCodeCamp take-home project: freeCodeCamp Forum Homepage (React).",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --jsx=automatic --target=es2020 --outfile=app.js"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
