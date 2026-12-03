@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>National Contiguity · D3 Force-Directed Graph</title>
+    <meta
+      name="description"
+      content="Interactive D3 force-directed graph showing which countries share a land border, with each country drawn as its flag."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">Data Visualization · Force-Directed Graph</p>
+        <h1 id="title">National Contiguity</h1>
+        <p id="description" class="subtitle">
+          Every flag is a country and every line is a shared land border.
+          Countries pull on their neighbors, so the continents form on their
+          own.
+        </p>
+      </header>
+
+      <figure class="card">
+        <div class="controls">
+          <button id="reheat" class="button" type="button">Shake the graph</button>
+        </div>
+        <div id="chart" class="chart" aria-busy="true">
+          <p class="status">Loading countries…</p>
+        </div>
+        <figcaption>
+          <p class="hint">
+            Hover over a flag to see its neighbors and drag flags to rearrange
+            the graph. With the keyboard, press <kbd>Tab</kbd> and use the
+            arrow keys to move through the countries in alphabetical order.
+          </p>
+          <p class="source">
+            Source: country contiguity data by DealPete (as suggested by
+            freeCodeCamp). Flags: flag-icons by Panayiotis Lipiridis (MIT
+            License).
+          </p>
+        </figcaption>
+      </figure>
+
+      <footer class="footer">
+        Built with D3.js by
+        <a href="https://github.com/luckyume">Jonathan Lucky Yap</a> as a
+        freeCodeCamp data visualization take-home project.
+      </footer>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+    <script src="../vendor/d3.v7.min.js"></script>
+    <script src="flag-sprite.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
