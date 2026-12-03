@@ -1,0 +1,260 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #e8ebf2;
+  background: radial-gradient(circle at 50% 0%, #252b3b 0%, #11141c 60%) fixed, #11141c;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+}
+
+/* ---------- Machine shell ---------- */
+
+.machine {
+  --glow: #ff9f43;
+  width: 100%;
+  max-width: 46rem;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, #2a3040 0%, #1c212c 100%);
+  border: 1px solid #343b4d;
+  border-radius: 24px;
+  box-shadow:
+    0 30px 60px -25px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.machine__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.machine__brand {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.machine__brand span {
+  color: var(--glow);
+}
+
+.machine__model {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8c95a8;
+}
+
+.machine__body {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ---------- Pads ---------- */
+
+.pads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.drum-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  font: inherit;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 800;
+  color: #f3f5fa;
+  background: linear-gradient(180deg, #3a4256 0%, #2b3142 100%);
+  border: 1px solid #454e65;
+  border-radius: 14px;
+  box-shadow:
+    0 6px 0 #161a23,
+    0 10px 18px -8px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Sound name under the key letter (CSS only, so the pad's text stays the key). */
+.drum-pad::after {
+  content: attr(data-sound);
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0.25rem;
+  right: 0.25rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #9aa3b7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drum-pad:hover {
+  background: linear-gradient(180deg, #424b61 0%, #30374a 100%);
+}
+
+.drum-pad:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 3px;
+}
+
+.drum-pad:active,
+.drum-pad.is-active {
+  transform: translateY(5px);
+  color: #1b1206;
+  background: linear-gradient(180deg, #ffc078 0%, var(--glow) 100%);
+  box-shadow:
+    0 1px 0 #161a23,
+    0 0 26px -2px var(--glow);
+}
+
+.drum-pad:active::after,
+.drum-pad.is-active::after {
+  color: #5a3510;
+}
+
+/* ---------- Controls ---------- */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.screen {
+  padding: 0.9rem 1rem;
+  background: #0c1a14;
+  border: 1px solid #1f3a2c;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.screen__label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5f8f73;
+}
+
+.screen__text {
+  min-height: 1.5em;
+  margin: 0.35rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #a6f3c4;
+  text-shadow: 0 0 8px rgba(110, 231, 160, 0.45);
+  overflow-wrap: anywhere;
+}
+
+.volume {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.volume__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b4bccc;
+}
+
+.volume input {
+  width: 100%;
+  accent-color: var(--glow);
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.9;
+  color: #8c95a8;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #e8ebf2;
+  background: #2d3445;
+  border: 1px solid #454e65;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+.credit {
+  font-size: 0.875rem;
+  color: #8c95a8;
+}
+
+.credit a {
+  color: #e8ebf2;
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .machine {
+    padding: 1.1rem;
+  }
+
+  .machine__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drum-pad {
+    transition: none;
+  }
+}
