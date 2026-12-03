@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Doping in Professional Bicycle Racing · D3 Scatterplot</title>
+    <meta
+      name="description"
+      content="Interactive D3 scatterplot of the 35 fastest times up Alpe d'Huez and the doping allegations behind them."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">Data Visualization · Scatterplot</p>
+        <h1 id="title">Doping in Professional Bicycle Racing</h1>
+        <p class="subtitle">
+          The 35 fastest climbs of Alpe d'Huez (13.8 km), by year and finishing
+          time. Faster times sit higher on the chart.
+        </p>
+      </header>
+
+      <figure class="card">
+        <div id="chart" class="chart" aria-busy="true">
+          <p class="status">Loading race times…</p>
+        </div>
+        <figcaption>
+          <p class="hint">
+            Hover near a dot for the rider's details, or press <kbd>Tab</kbd>
+            and use the arrow keys to step through the riders.
+          </p>
+          <p class="source">
+            Source: Alpe d'Huez climbing records, with doping allegations
+            compiled from Wikipedia. Dataset provided by freeCodeCamp.
+          </p>
+        </figcaption>
+      </figure>
+
+      <footer class="footer">
+        Built with D3.js by
+        <a href="https://github.com/luckyume">Jonathan Lucky Yap</a> for the
+        freeCodeCamp Data Visualization certification.
+      </footer>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+    <script src="../vendor/d3.v7.min.js"></script>
+    <script src="script.js"></script>
+
+    <!-- freeCodeCamp test suite (open the menu in the top-left corner and press "Run Tests") -->
+    <script>
+      var projectName = 'scatter-plot';
+    </script>
+    <script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+  </body>
+</html>
