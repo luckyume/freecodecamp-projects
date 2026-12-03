@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitch Streamers</title>
+  <meta name="description" content="See whether freeCodeCamp and other streamers are live on Twitch right now. A freeCodeCamp take-home project.">
+  <meta name="theme-color" content="#0e0e10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%239147ff'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">Twitch Streamers</p>
+    <h1>Who’s live right now?</h1>
+    <p class="lede">freeCodeCamp and a few streamers campers like to watch.</p>
+  </header>
+
+  <main class="layout">
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <a id="spotlight" class="spotlight" href="https://www.twitch.tv/freecodecamp" target="_blank" rel="noopener" data-state="loading">
+      <span id="spotlight-avatar" class="avatar avatar--large" aria-hidden="true">f</span>
+      <span class="spotlight__text">
+        <span class="spotlight__label">freeCodeCamp on Twitch</span>
+        <strong id="spotlight-status" class="spotlight__status">Checking whether freeCodeCamp is live…</strong>
+        <span id="spotlight-detail" class="spotlight__detail"></span>
+      </span>
+      <span class="spotlight__cta">Open channel <span aria-hidden="true">→</span></span>
+    </a>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Show channels">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="filter__count" data-count="all"></span></button>
+        <button type="button" class="filter" data-filter="online" aria-pressed="false">Online <span class="filter__count" data-count="online"></span></button>
+        <button type="button" class="filter" data-filter="offline" aria-pressed="false">Offline <span class="filter__count" data-count="offline"></span></button>
+      </div>
+      <div class="toolbar__meta">
+        <span id="updated"></span>
+        <button type="button" id="refresh" class="refresh">Refresh</button>
+      </div>
+    </div>
+
+    <ul id="channels" class="channels" aria-live="polite" aria-busy="true"></ul>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <footer class="footer">
+    Channel data from the Twitch API via the
+    <a href="https://twitch-proxy.freecodecamp.rocks/" target="_blank" rel="noopener">freeCodeCamp Twitch proxy</a>.
+    Coded by <a href="https://github.com/luckyume" target="_blank" rel="noopener">Jonathan Lucky Yap</a>.
+  </footer>
+</body>
+</html>
