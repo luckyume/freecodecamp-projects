@@ -1,0 +1,558 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --ink: #f8fafc;
+  --ink-soft: rgba(248, 250, 252, 0.8);
+  --glass: rgba(15, 23, 42, 0.32);
+  --line: rgba(255, 255, 255, 0.22);
+  --sun: #ffd34e;
+  --sky: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+  --cloud: rgba(255, 255, 255, 0.7);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #1e293b;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.25rem;
+  padding: 2rem 1rem 1.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+/* ---------- Skies ---------- */
+
+body[data-scene="clear-day"] { --sky: linear-gradient(180deg, #1d6fd8 0%, #4aa8f0 55%, #9fd8ff 100%); }
+body[data-scene="hot"] { --sky: linear-gradient(180deg, #ef7f1a 0%, #f6b13d 50%, #ffe0a3 100%); }
+body[data-scene="clear-night"] { --sky: linear-gradient(180deg, #050b1f 0%, #111d3f 55%, #243565 100%); }
+body[data-scene="cloudy-day"] { --sky: linear-gradient(180deg, #5d7488 0%, #8ea3b5 55%, #c9d5df 100%); }
+body[data-scene="cloudy-night"] { --sky: linear-gradient(180deg, #121826 0%, #243042 55%, #3b4a60 100%); --cloud: rgba(148, 163, 184, 0.45); }
+body[data-scene="rain"] { --sky: linear-gradient(180deg, #1f2d3a 0%, #3a5163 55%, #5f7789 100%); --cloud: rgba(30, 41, 59, 0.6); }
+body[data-scene="storm"] { --sky: linear-gradient(180deg, #0b0f1a 0%, #1d2536 55%, #33405a 100%); --cloud: rgba(15, 23, 42, 0.75); }
+body[data-scene="snow"] { --sky: linear-gradient(180deg, #7f9bb5 0%, #b7c8d8 55%, #e8eff5 100%); }
+body[data-scene="fog"] { --sky: linear-gradient(180deg, #7d8a96 0%, #a9b3bc 55%, #d4d9de 100%); }
+body[data-scene="problem"] { --sky: linear-gradient(180deg, #2b2f3a 0%, #434a5a 100%); }
+
+/* Light skies need a darker card so white text stays readable. */
+body[data-scene="clear-day"],
+body[data-scene="hot"],
+body[data-scene="cloudy-day"],
+body[data-scene="snow"],
+body[data-scene="fog"] {
+  --glass: rgba(15, 23, 42, 0.5);
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.scene > * {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.scene__glow {
+  width: 70vmax;
+  height: 70vmax;
+  top: -32vmax;
+  right: -24vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 200, 0.95) 0%, rgba(255, 214, 102, 0.45) 22%, rgba(255, 214, 102, 0) 62%);
+}
+
+body[data-scene="clear-day"] .scene__glow,
+body[data-scene="hot"] .scene__glow { opacity: 1; }
+body[data-scene="cloudy-day"] .scene__glow { opacity: 0.35; }
+body[data-scene="clear-night"] .scene__glow {
+  opacity: 0.45;
+  background: radial-gradient(circle, rgba(226, 232, 255, 0.9) 0%, rgba(160, 180, 255, 0.25) 16%, rgba(160, 180, 255, 0) 50%);
+}
+
+.scene__stars {
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20px 30px, #fff 1.2px, transparent 2px),
+    radial-gradient(circle at 90px 140px, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 160px 60px, #fff 1.4px, transparent 2.2px),
+    radial-gradient(circle at 210px 190px, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 60px 210px, #fff 1.2px, transparent 2px),
+    radial-gradient(circle at 130px 100px, #fff 0.8px, transparent 1.4px);
+  background-size: 240px 240px;
+}
+
+body[data-scene="clear-night"] .scene__stars { opacity: 0.9; animation: twinkle 5s ease-in-out infinite alternate; }
+body[data-scene="cloudy-night"] .scene__stars { opacity: 0.3; }
+
+@keyframes twinkle {
+  to { filter: brightness(0.6); }
+}
+
+.scene__clouds { inset: 0; }
+
+.scene__clouds span {
+  position: absolute;
+  left: -50vmax;
+  width: 45vmax;
+  height: 15vmax;
+  border-radius: 50%;
+  background: var(--cloud);
+  filter: blur(28px);
+  animation: drift 90s linear infinite;
+}
+
+.scene__clouds span:nth-child(1) { top: 6%; animation-delay: -20s; }
+.scene__clouds span:nth-child(2) { top: 26%; width: 60vmax; height: 18vmax; animation-duration: 120s; animation-delay: -75s; }
+.scene__clouds span:nth-child(3) { top: 50%; width: 38vmax; animation-duration: 105s; animation-delay: -45s; }
+
+body[data-scene="clear-day"] .scene__clouds { opacity: 0.45; }
+body[data-scene="cloudy-day"] .scene__clouds,
+body[data-scene="storm"] .scene__clouds { opacity: 1; }
+body[data-scene="cloudy-night"] .scene__clouds,
+body[data-scene="fog"] .scene__clouds { opacity: 0.6; }
+body[data-scene="rain"] .scene__clouds,
+body[data-scene="snow"] .scene__clouds { opacity: 0.8; }
+
+@keyframes drift {
+  to { transform: translateX(calc(100vw + 100vmax)); }
+}
+
+.scene__fog { inset: 0; }
+
+.scene__fog span {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 22vh;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(30px);
+  animation: fog-drift 22s ease-in-out infinite alternate;
+}
+
+.scene__fog span:nth-child(1) { top: 15%; }
+.scene__fog span:nth-child(2) { top: 45%; animation-duration: 28s; animation-delay: -8s; }
+.scene__fog span:nth-child(3) { top: 74%; animation-duration: 34s; animation-delay: -16s; }
+
+body[data-scene="fog"] .scene__fog { opacity: 1; }
+
+@keyframes fog-drift {
+  from { transform: translateX(-8%); }
+  to { transform: translateX(8%); }
+}
+
+/* Snowy mountains or desert dunes along the bottom edge. */
+.scene__land {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38vh;
+}
+
+.scene__land::before,
+.scene__land::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+body[data-scene="snow"] .scene__land,
+body[data-scene="hot"] .scene__land { opacity: 1; }
+
+body[data-scene="snow"] .scene__land::before {
+  background: linear-gradient(180deg, #ffffff 0 24%, #8da2bb 24% 100%);
+  clip-path: polygon(0 100%, 0 40%, 13% 18%, 25% 44%, 38% 4%, 51% 38%, 62% 14%, 76% 46%, 89% 10%, 100% 32%, 100% 100%);
+}
+
+body[data-scene="snow"] .scene__land::after {
+  background:
+    radial-gradient(ellipse 70% 40% at 20% 100%, #f8fafc 98%, transparent 100%),
+    radial-gradient(ellipse 60% 32% at 85% 100%, #e2e8f0 98%, transparent 100%);
+}
+
+body[data-scene="hot"] .scene__land::before {
+  background: radial-gradient(ellipse 65% 55% at 78% 100%, #d9893b 98%, transparent 100%);
+}
+
+body[data-scene="hot"] .scene__land::after {
+  background: radial-gradient(ellipse 75% 40% at 20% 100%, #e9a85a 98%, transparent 100%);
+}
+
+.scene__particles {
+  inset: 0;
+  opacity: 1;
+}
+
+.scene__particles i {
+  position: absolute;
+  top: -15vh;
+  display: block;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.scene__particles .drop {
+  width: 2px;
+  height: 12vh;
+  max-height: 90px;
+  background: linear-gradient(180deg, rgba(190, 220, 255, 0), rgba(190, 220, 255, 0.75));
+  animation-name: fall;
+}
+
+.scene__particles .flake {
+  width: var(--size, 5px);
+  height: var(--size, 5px);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  opacity: 0.9;
+  animation-name: snowfall;
+}
+
+@keyframes fall {
+  to { transform: translateY(130vh); }
+}
+
+@keyframes snowfall {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(4vw, 65vh); }
+  100% { transform: translate(-3vw, 130vh); }
+}
+
+.scene__flash {
+  inset: 0;
+  background: #fff;
+}
+
+body[data-scene="storm"] .scene__flash { animation: lightning 8s infinite; }
+
+@keyframes lightning {
+  0%, 90%, 100% { opacity: 0; }
+  91% { opacity: 0.55; }
+  92% { opacity: 0.05; }
+  93.5% { opacity: 0.4; }
+  95% { opacity: 0; }
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  width: min(100%, 27rem);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border-radius: 1.75rem;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.25);
+  transition: background 0.6s ease;
+}
+
+.card__header {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.place {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.4rem, 5.5vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.observed {
+  margin: 0.25rem 0 0;
+  min-height: 1.3em;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.link-button {
+  margin-top: 0.4rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Loading and problems ---------- */
+
+.status {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.status p {
+  margin: 0;
+}
+
+.spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.problem-actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.button {
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  text-shadow: none;
+}
+
+.button:hover {
+  background: #e2e8f0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- Weather report ---------- */
+
+.report {
+  margin-top: 1.25rem;
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 4vw, 1.5rem);
+}
+
+.now__icon {
+  flex: none;
+  width: clamp(6rem, 28vw, 8rem);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 10px 18px rgba(2, 6, 23, 0.3));
+}
+
+.now__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.temp {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  font-size: clamp(3.75rem, 17vw, 5.25rem);
+  font-weight: 250;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.temp__unit {
+  margin: 0.35em 0 0 0.1em;
+  font-size: 0.38em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.summary {
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+.unit-toggle {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.unit-toggle span {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 650;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.unit-toggle[data-unit="C"] span[data-unit="C"],
+.unit-toggle[data-unit="F"] span[data-unit="F"] {
+  background: #fff;
+  color: #0f172a;
+  text-shadow: none;
+}
+
+.unit-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 1.5rem 0 0;
+}
+
+.detail {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.detail dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.detail dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.notice {
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  border-radius: 0.9rem;
+  background: rgba(250, 204, 21, 0.16);
+  font-size: 0.85rem;
+}
+
+/* ---------- Icon colours ---------- */
+
+.i-sun circle { fill: var(--sun); }
+.i-sun__rays {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 40s linear infinite;
+}
+.i-moon { fill: #f4f1c9; }
+.i-cloud { fill: #f8fafc; }
+.i-cloud--grey { fill: #cbd5e1; }
+.i-cloud--dark { fill: #94a3b8; }
+.i-drops { fill: none; stroke: #7dd3fc; stroke-width: 3.5; stroke-linecap: round; }
+.i-dots { fill: #7dd3fc; }
+.i-bolt { fill: var(--sun); }
+.i-flakes { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.i-fog { fill: none; stroke: #e2e8f0; stroke-width: 4; stroke-linecap: round; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  max-width: 30rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  background: var(--glass);
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.footer a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene *::before,
+  .scene *::after,
+  .i-sun__rays {
+    animation: none !important;
+  }
+
+  .scene__particles {
+    display: none;
+  }
+}

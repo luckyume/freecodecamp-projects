@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Weather</title>
+  <meta name="description" content="The current weather where you are, with a Celsius/Fahrenheit toggle. A freeCodeCamp take-home project.">
+  <meta name="theme-color" content="#1e293b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffd34e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-scene="loading">
+  <!-- Decorative sky behind the card; its look changes with the weather. -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__glow"></div>
+    <div class="scene__stars"></div>
+    <div class="scene__clouds"><span></span><span></span><span></span></div>
+    <div class="scene__fog"><span></span><span></span><span></span></div>
+    <div class="scene__land"></div>
+    <div class="scene__particles" id="particles"></div>
+    <div class="scene__flash"></div>
+  </div>
+
+  <main class="card">
+    <header class="card__header">
+      <p class="eyebrow">Local Weather</p>
+      <h1 id="place" class="place">Finding your location…</h1>
+      <p id="observed" class="observed"></p>
+      <button type="button" id="locate" class="link-button" hidden>Use my location</button>
+    </header>
+
+    <section id="status" class="status" aria-live="polite">
+      <div id="spinner" class="spinner" aria-hidden="true"></div>
+      <p id="status-text">Asking your browser for your location…</p>
+      <div id="problem-actions" class="problem-actions" hidden>
+        <button type="button" id="retry" class="button">Try again</button>
+        <p class="hint">Or preview a sample city:</p>
+        <div id="cities" class="chips"></div>
+      </div>
+    </section>
+
+    <section id="report" class="report" aria-live="polite" hidden>
+      <div class="now">
+        <div id="icon" class="now__icon"></div>
+        <div class="now__reading">
+          <p class="temp"><span id="temp">--</span><span id="temp-unit" class="temp__unit">°C</span></p>
+          <p id="summary" class="summary"></p>
+          <button type="button" id="unit-toggle" class="unit-toggle" data-unit="C">
+            <span data-unit="C">°C</span>
+            <span data-unit="F">°F</span>
+          </button>
+        </div>
+      </div>
+
+      <dl class="details">
+        <div class="detail"><dt>Feels like</dt><dd id="feels">–</dd></div>
+        <div class="detail"><dt>High / Low</dt><dd id="range">–</dd></div>
+        <div class="detail"><dt>Humidity</dt><dd id="humidity">–</dd></div>
+        <div class="detail"><dt>Wind</dt><dd id="wind">–</dd></div>
+      </dl>
+
+      <p id="notice" class="notice" hidden></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Weather data from OpenWeatherMap via the
+    <a href="https://weather-proxy.freecodecamp.rocks/" target="_blank" rel="noopener">freeCodeCamp Weather API</a>.
+    Coded by <a href="https://github.com/luckyume" target="_blank" rel="noopener">Jonathan Lucky Yap</a>.
+  </footer>
+</body>
+</html>
