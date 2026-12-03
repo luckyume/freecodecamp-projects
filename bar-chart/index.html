@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>United States GDP, 1947–2015 · D3 Bar Chart</title>
+    <meta
+      name="description"
+      content="Interactive D3 bar chart of quarterly US gross domestic product from 1947 to 2015."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">Data Visualization · Bar Chart</p>
+        <h1 id="title">United States GDP</h1>
+        <p class="subtitle">
+          Quarterly gross domestic product from 1947 to 2015, in billions of US
+          dollars (seasonally adjusted annual rate).
+        </p>
+      </header>
+
+      <figure class="card">
+        <div id="chart" class="chart" aria-busy="true">
+          <p class="status">Loading GDP data…</p>
+        </div>
+        <figcaption>
+          <p class="hint">
+            Hover over the chart to read a quarter, or focus a bar with
+            <kbd>Tab</kbd> and move with the arrow keys.
+          </p>
+          <p class="source">
+            Source: Federal Reserve Economic Data (FRED), U.S. Bureau of
+            Economic Analysis. Dataset provided by freeCodeCamp.
+          </p>
+        </figcaption>
+      </figure>
+
+      <footer class="footer">
+        Built with D3.js by
+        <a href="https://github.com/luckyume">Jonathan Lucky Yap</a> for the
+        freeCodeCamp Data Visualization certification.
+      </footer>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+    <script src="../vendor/d3.v7.min.js"></script>
+    <script src="script.js"></script>
+
+    <!-- freeCodeCamp test suite (open the menu in the top-left corner and press "Run Tests") -->
+    <script>
+      var projectName = 'bar-chart';
+    </script>
+    <script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+  </body>
+</html>
