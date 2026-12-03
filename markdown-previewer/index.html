@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markdown Previewer</title>
+    <meta
+      name="description"
+      content="Markdown Previewer built with React and Marked for the freeCodeCamp Front End Development Libraries certification."
+    />
+    <!-- Links (including those in the preview) open in a new tab, so the
+         text in the editor is never lost by clicking one. -->
+    <base target="_blank" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161b26'/%3E%3Cpath d='M12 46V18h7l7 9 7-9h7v28h-7V29l-7 9-7-9v17z' fill='%23fff'/%3E%3Cpath d='M51 46l-9-11h6V18h6v17h6z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <noscript>This app needs JavaScript to run.</noscript>
+    <div id="root"></div>
+    <script>
+      // Lets freeCodeCamp's test bundle pick this project's test suite
+      // automatically if the bundle is added to the page.
+      var projectName = 'markdown-previewer';
+    </script>
+  </body>
+</html>
