@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simon Game</title>
+  <meta name="description" content="A Simon-style memory light game with sounds, strict mode and a 20-step win. A freeCodeCamp take-home project.">
+  <meta name="theme-color" content="#111114">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M30 4A28 28 0 0 0 4 30h26z' fill='%2322c55e'/%3E%3Cpath d='M34 4a28 28 0 0 1 26 26H34z' fill='%23ef4444'/%3E%3Cpath d='M4 34a28 28 0 0 0 26 26V34z' fill='%23eab308'/%3E%3Cpath d='M34 60a28 28 0 0 0 26-26H34z' fill='%233b82f6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Simon</h1>
+      <p class="subtitle">Watch the lights, then repeat the series. Get 20 steps right to win.</p>
+    </header>
+
+    <div id="simon" class="simon" data-phase="idle">
+      <button type="button" class="pad pad--green" aria-label="Green"></button>
+      <button type="button" class="pad pad--red" aria-label="Red"></button>
+      <button type="button" class="pad pad--yellow" aria-label="Yellow"></button>
+      <button type="button" class="pad pad--blue" aria-label="Blue"></button>
+
+      <div class="console">
+        <p class="console__brand" aria-hidden="true">Simon</p>
+        <div class="console__controls">
+          <div class="control">
+            <output id="count" class="count is-dim" aria-label="Steps in the current series">--</output>
+            <span class="control__label" aria-hidden="true">Count</span>
+          </div>
+          <div class="control">
+            <button type="button" id="start" class="knob knob--start" aria-label="Start game"></button>
+            <span id="start-label" class="control__label" aria-hidden="true">Start</span>
+          </div>
+          <div class="control">
+            <span id="strict-led" class="led" aria-hidden="true"></span>
+            <button type="button" id="strict" class="knob knob--strict" aria-pressed="false" aria-label="Strict mode"></button>
+            <span class="control__label" aria-hidden="true">Strict</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="message" class="message" role="status">
+      Press Start to play. In strict mode, one mistake starts a brand-new game.
+    </p>
+  </main>
+
+  <footer class="footer">
+    Coded by <a href="https://github.com/luckyume" target="_blank" rel="noopener">Jonathan Lucky Yap</a>
+    for freeCodeCamp. Sounds are generated in your browser.
+  </footer>
+</body>
+</html>
